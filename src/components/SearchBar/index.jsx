@@ -5,8 +5,15 @@ const SearchBar = ({ onSearch }) => {
   const [query, setQuery] = useState("");
 
   const handleSearch = () => {
+    if (!query.trim()) return;   // don't search empty strings
     console.log("Searching:", query);
     onSearch(query);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      handleSearch();
+    }
   };
 
   return (
@@ -17,6 +24,7 @@ const SearchBar = ({ onSearch }) => {
         placeholder="Search for images..."
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={handleKeyDown}
       />
 
       <button type="button" className="search" onClick={handleSearch}>
