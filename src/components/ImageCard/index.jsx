@@ -1,28 +1,58 @@
+import { useState } from "react";
+import { downloadPhoto } from "../../services/unsplashApi";
+import { DownloadIcon } from "../Icons";
 import "./index.css";
 
-const ImageCard = ({ image }) => {
+const ImageCard = ({ image, onSelect }) => {
+  const [downloading, setDownloading] = useState(false);
+
   const photographerUrl = `${image.user.links.html}?utm_source=riseupp&utm_medium=referral`;
-  const unsplashUrl = "https://unsplash.com/?utm_source=riseupp&utm_medium=referral";
-  const downloadUrl = `${image.links.download}?utm_source=riseupp&utm_medium=referral`;
+  const aspectRatio =
+    image.width && image.height ? `${image.width} / ${image.height}` : undefined;
+
+  const handleCardKeyDown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(image);
+    }
+  };
+
+  const handleDownload = async (event) => {
+    event.stopPropagation();
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadPhoto(image);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
-    <div className="image-card">
-      {/* The photo */}
+    <article
+      className="image-card"
+      style={{ backgroundColor: image.color || "#f3f4f6" }}
+      onClick={() => onSelect(image)}
+      onKeyDown={handleCardKeyDown}
+      tabIndex={0}
+      role="button"
+      aria-label={`View photo: ${image.alt_description || "Unsplash image"}`}
+    >
       <img
         src={image.urls.small}
         alt={image.alt_description || "Unsplash image"}
         loading="lazy"
+        style={aspectRatio ? { aspectRatio } : undefined}
       />
 
-      {/* Gradient overlay that appears on hover */}
       <div className="image-overlay">
-        {/* Bottom: photographer info + download */}
         <div className="overlay-bottom">
           <a
             href={photographerUrl}
             target="_blank"
             rel="noreferrer"
             className="user-info"
+            onClick={(event) => event.stopPropagation()}
           >
             <img
               src={image.user.profile_image.small}
@@ -32,31 +62,23 @@ const ImageCard = ({ image }) => {
             <span className="user-name">{image.user.name}</span>
           </a>
 
-          <a
-            href={downloadUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="icon-btn download-btn"
-            title="Download"
+          <button
+            type="button"
+            className={`icon-btn download-btn ${downloading ? "is-downloading" : ""}`}
+            title={downloading ? "Downloading..." : "Download photo"}
+            aria-label={`Download photo by ${image.user.name}`}
+            disabled={downloading}
+            onClick={handleDownload}
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </a>
+            {downloading ? (
+              <span className="btn-spinner" aria-hidden="true" />
+            ) : (
+              <DownloadIcon size={17} />
+            )}
+          </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

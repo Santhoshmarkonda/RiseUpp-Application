@@ -1,21 +1,43 @@
 import { useState } from "react";
 import "./App.css";
-import Header from "./components/Header";
-import SearchBar from "./components/SearchBar";
-import CategoryTabs from "./components/CategoryTabs";
-import ImageGallery from "./components/ImageGallery";
-import Footer from "./components/Footer";
+import {
+  Header,
+  SearchBar,
+  CategoryTabs,
+  ImageGallery,
+  Footer,
+} from "./components";
+import { DEFAULT_QUERY } from "./constants/categories";
 
 function App() {
-  const [query, setQuery] = useState("animals");
+  const [query, setQuery] = useState(DEFAULT_QUERY);
+  const [orientation, setOrientation] = useState("all");
+
+  const handleReset = () => {
+    setQuery(DEFAULT_QUERY);
+    setOrientation("all");
+  };
 
   return (
     <>
-      <Header />
-      <SearchBar onSearch={setQuery} />
-      <CategoryTabs onCategorySelect={setQuery} />
-      <ImageGallery query={query} />
-      <Footer />
+      <Header
+        activeQuery={query}
+        onSearch={setQuery}
+        onSelectCategory={setQuery}
+        onReset={handleReset}
+      />
+      <CategoryTabs activeQuery={query} onCategorySelect={setQuery} />
+      <main>
+        <SearchBar activeQuery={query} />
+        <ImageGallery
+          key={`${query}-${orientation}`}
+          query={query}
+          orientation={orientation}
+          onOrientationChange={setOrientation}
+          onReset={handleReset}
+        />
+      </main>
+      <Footer onSelectCategory={setQuery} />
     </>
   );
 }

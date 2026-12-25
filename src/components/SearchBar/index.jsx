@@ -1,40 +1,21 @@
-import { useState } from "react";
 import "./index.css";
 
-const SearchBar = ({ onSearch }) => {
-  const [query, setQuery] = useState("");
-
-  const handleSearch = () => {
-    if (!query.trim()) return;   // don't search empty strings
-    console.log("Searching:", query);
-    onSearch(query);
-  };
-
-  const handleKeyDown = (event) => {
-    if (event.key === "Enter") {
-      handleSearch();
-    }
-  };
+const SearchBar = ({ activeQuery }) => {
+  const isEditorial = activeQuery === "editorial";
 
   return (
-    <div className="search-bar">
-      <input
-        className="input-tab"
-        type="text"
-        placeholder="Search for images..."
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={handleKeyDown}
-      />
-
-      <button type="button" className="search" onClick={handleSearch}>
-        <img
-          className="search-logo"
-          src="https://img.icons8.com/?size=100&id=111487&format=png&color=ffffff"
-          alt="search-icon"
-        />
-      </button>
-    </div>
+    <section className="intro-section" aria-label="Gallery introduction">
+      <div className="intro-inner">
+        <h1 className="intro-title">
+          {isEditorial ? "RiseUpp" : activeQuery}
+        </h1>
+        <p className="intro-subtitle">
+          {isEditorial
+            ? "Curated high-resolution photography for creators everywhere."
+            : `High-resolution ${activeQuery} photography ready to download.`}
+        </p>
+      </div>
+    </section>
   );
 };
 

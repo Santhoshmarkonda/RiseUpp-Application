@@ -1,31 +1,48 @@
 :root {
-  /* Colors */
-  --bg-1: #fdf6f0;
-  --bg-2: #f4eef7;
-  --bg-3: #eaf3f1;
-  --bg-4: #fdf1e8;
+  /* Unsplash Monochrome Surfaces */
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --bg-muted: #eeeeee;
+  --bg-muted-hover: #e5e5e5;
 
-  --ink: #0f0f0f;
-  --ink-soft: #4b5563;
-  --ink-muted: #8b8f98;
+  /* Header & Footer */
+  --bg-chrome: #ffffff;
+  --bg-chrome-glass: rgba(255, 255, 255, 0.96);
+  --bg-footer: #ffffff;
+  --chrome-ink: #111111;
+  --chrome-ink-soft: #767676;
+  --chrome-border: #e5e5e5;
+  --chrome-surface: #f5f5f5;
+  --chrome-surface-hover: #eeeeee;
 
-  /* ✨ New accent — deep plum */
-  /* NEW */
---accent: #7c3aed;
---accent-dark: #6d28d9;
---accent-soft: rgba(124, 58, 237, 0.12);
+  /* Text Ink */
+  --ink: #111111;
+  --ink-soft: #555555;
+  --ink-muted: #767676;
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-shadow: 0 8px 32px rgba(15, 15, 15, 0.08);
-  --glass-shadow-lg: 0 20px 60px rgba(15, 15, 15, 0.12);
+  /* Accent (Unsplash Editorial Monochrome + Download Green) */
+  --accent: #111111;
+  --accent-dark: #000000;
+  --accent-soft: rgba(17, 17, 17, 0.08);
+  --download-green: #3cb46e;
+  --download-green-hover: #339c5f;
 
+  /* Borders & Shadows */
+  --border-subtle: #e5e5e5;
+  --border-strong: #d1d1d1;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.28);
+
+  /* Typography */
   --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue",
+    "Inter", sans-serif;
 
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  /* Radii (Unsplash uses crisp 4px–6px corners & pill search) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-pill: 999px;
 }

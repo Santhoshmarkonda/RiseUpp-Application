@@ -1,41 +1,33 @@
-import { useState } from "react";
+import { Fragment } from "react";
+import { CATEGORIES } from "../../constants/categories";
 import "./index.css";
 
-const CATEGORIES = [
-  { label: "All", value: "" },
-  { label: "Mountains", value: "mountains" },
-  { label: "Flowers", value: "flowers" },
-  { label: "Beaches", value: "beaches" },
-  { label: "Cities", value: "cities" },
-  { label: "Animals", value: "animals" },
-  { label: "Nature", value: "nature" },
-  { label: "Travel", value: "travel" },
-  { label: "Food", value: "food" },
-  { label: "Architecture", value: "architecture" },
-  { label: "People", value: "people" },
-  { label: "Ocean", value: "ocean" },
-];
-
-const CategoryTabs = ({ onCategorySelect }) => {
-  const [active, setActive] = useState("");
-
-  const handleClick = (value) => {
-    setActive(value);
-    onCategorySelect(value || "popular"); // fallback for "All"
-  };
+const CategoryTabs = ({ activeQuery, onCategorySelect }) => {
+  const normalized = activeQuery.trim().toLowerCase();
 
   return (
-    <div className="category-tab">
-      {CATEGORIES.map(({ label, value }) => (
-        <button
-          key={label}
-          className={`btn ${active === value ? "active" : ""}`}
-          onClick={() => handleClick(value)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
+    <nav className="category-wrapper" aria-label="Image categories">
+      <div className="category-tab">
+        {CATEGORIES.map(({ label, value }, index) => {
+          const isActive = normalized === value;
+          return (
+            <Fragment key={label}>
+              <button
+                type="button"
+                className={`btn ${isActive ? "active" : ""}`}
+                aria-pressed={isActive}
+                onClick={() => onCategorySelect(value)}
+              >
+                {label}
+              </button>
+              {index === 0 && (
+                <span className="category-divider" aria-hidden="true" />
+              )}
+            </Fragment>
+          );
+        })}
+      </div>
+    </nav>
   );
 };
 

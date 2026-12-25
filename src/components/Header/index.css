@@ -1,139 +1,164 @@
-/* =========================
-   Header Container
-   ========================= */
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 40px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eee;
   position: sticky;
   top: 0;
   z-index: 100;
+  background: var(--bg-chrome-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-/* =========================
-   Brand
-   ========================= */
+.header-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
+  color: var(--ink);
   text-decoration: none;
-  color: inherit;
-  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
 }
 
-.brand:hover { opacity: 0.8; }
-
-.logo {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+.brand:hover {
+  opacity: 0.78;
 }
 
-.brand:hover .logo {
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.heading {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: #111;
-  letter-spacing: -0.4px;
-  margin: 0;
-}
-
-.tagline {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  font-size: 12px;
-  color: #767676;
-  font-weight: 400;
-  margin-top: 2px;
-}
-
-/* =========================
-   Right-side actions
-   ========================= */
-.header-actions {
-  display: flex;
+.brand-mark {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  color: var(--ink);
 }
 
-.credit-link {
+.brand-name {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+.header-search {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--bg-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.header-search:hover {
+  background: var(--bg-muted-hover);
+}
+
+.header-search:focus-within {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.header-search-icon-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-search-icon-btn:hover {
+  color: var(--ink);
+}
+
+.header-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.header-search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.header-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header-search-clear {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.header-search-clear:hover {
+  color: var(--ink);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-nav-link {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  color: #767676;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #f5f5f5;
-  transition: background 0.2s ease, color 0.2s ease,
-    transform 0.15s ease;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.credit-link:hover {
-  background: #eee;
-  color: #111;
-  transform: translateY(-1px);
+.header-nav-link:hover,
+.header-nav-link.active {
+  color: var(--ink);
 }
 
-.credit-link:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.unsplash-icon {
-  width: 14px;
-  height: 14px;
-  object-fit: contain;
-  opacity: 0.7;
-}
-
-.credit-link:hover .unsplash-icon {
-  opacity: 1;
-}
-
-/* =========================
-   Responsive
-   ========================= */
-@media (max-width: 800px) {
-  .header {
-    padding: 14px 20px;
+@media (max-width: 768px) {
+  .header-nav {
+    display: none;
   }
-  .logo {
-    width: 32px;
-    height: 32px;
-  }
-  .heading { font-size: 18px; }
-  .tagline { display: none; }  /* hide tagline on small screens */
 }
 
-@media (max-width: 500px) {
-  .credit-link span {
-    display: none;             /* show only the icon on very small screens */
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 10px 16px;
+    gap: 12px;
   }
-  .credit-link {
-    padding: 8px;
-    width: 34px;
-    height: 34px;
-    justify-content: center;
+
+  .brand-name {
+    display: none;
   }
 }
